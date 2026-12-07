@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Кредит и Трейд-ин — Прайм Авто Москва</title>
+  <style>
+    :root { --bg: #ffffff; --surface: #f4f5f7; --border: #e2e5ea; --text: #111315; --muted: #5c6370; --accent: #1d4ed8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    header { position: sticky; top: 0; z-index: 50; background: #ffffff; border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .logo { font-size: 19px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active { border-bottom: 2px solid var(--text); padding-bottom: 4px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; transition: all 0.2s ease; }
+    .btn-dark { background: #111315; color: #fff; }
+    .btn-dark:hover { background: #2b3038; transform: translateY(-1px); }
+
+    .page-head { padding: 48px 0 36px; background: linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%); border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); display: block; margin-bottom: 10px; }
+    .page-head h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .page-head p { color: var(--muted); font-size: 15px; max-width: 640px; }
+
+    .calc-section { padding: 44px 0 56px; border-bottom: 1px solid var(--border); }
+    .calc-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: stretch; }
+    .field { margin-bottom: 24px; }
+    .field-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+    .field-val { background: #ffffff; border: 1px solid var(--border); padding: 4px 12px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+    .field select { width: 100%; padding: 14px 16px; border-radius: 10px; background: #ffffff; border: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; }
+
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; background: #cbd5e1; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #111315; border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); cursor: pointer; }
+    input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #111315; border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); cursor: pointer; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 6px 12px; border-radius: 8px; background: #ffffff; border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: 0.15s; }
+    .pill:hover, .pill.active { background: #111315; color: #ffffff; border-color: #111315; }
+
+    .calc-result { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 24px rgba(17, 19, 21, 0.04); }
+    .car-preview { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .car-preview img { width: 92px; height: 58px; border-radius: 10px; object-fit: cover; background: #111315; flex-shrink: 0; }
+    .car-preview strong { display: block; font-size: 15px; }
+    .car-preview span { font-size: 13px; color: var(--muted); }
+    .monthly { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 16px; }
+    .breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--surface); padding: 14px; border-radius: 10px; margin-bottom: 18px; font-size: 13px; }
+    .breakdown span { display: block; color: var(--muted); font-size: 11px; }
+
+    .info-section { padding: 56px 0; }
+    .section-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .step-num { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(29, 78, 216, 0.1); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+    .step-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+
+    .banks-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+    .bank-item { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
+    .bank-item strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .bank-item span { font-size: 12px; color: var(--muted); }
+
+    footer { padding: 36px 0; color: var(--muted); font-size: 12px; background: var(--surface); border-top: 1px solid var(--border); }
+    @media (max-width: 840px) { .calc-wrap, .steps-grid { grid-template-columns: 1fr; } .banks-bar { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+    <header>
+      <div class="container nav">
+        <a href="index.html" class="logo">ПРАЙМ <span>АВТО</span> МОСКВА</a>
+        <nav class="nav-links">
+          <a href="index.html">Главная</a>
+          <a href="catalog.html">Каталог авто</a>
+          <a href="calculator.html" class="active">Кредит и Трейд-ин</a>
+          <a href="contacts.html">Запись и контакты</a>
+        </nav>
+        <a class="btn btn-dark" href="contacts.html">Записаться на осмотр</a>
+      </div>
+    </header>
+  
+    <main>
+      <div class="page-head">
+        <div class="container">
+          <span class="eyebrow">Финансовые программы • Одобрение за 15 минут</span>
+          <h1>Калькулятор кредита и Трейд-ин</h1>
+          <p>Настройте комфортный платёж с помощью плавных ползунков или зачтите ваш текущий автомобиль в счёт первоначального взноса.</p>
+        </div>
+      </div>
+  
+      <section class="calc-section">
+        <div class="container">
+          <div class="calc-wrap">
+            <div>
+              <div class="field">
+                <div class="field-top"><label for="calc-car">Выберите автомобиль из наличия</label></div>
+                <select id="calc-car">
+                  <option value="2490000" data-name="Geely Coolray Flagship (2024)" data-img="car1.png">Geely Coolray Flagship (2024) — 2 490 000 ₽</option>
+                  <option value="3150000" data-name="Toyota Camry 2.5 Prestige (2023)" data-img="car2.png">Toyota Camry 2.5 Prestige (2023) — 3 150 000 ₽</option>
+                  <option value="4290000" data-name="BMW 3 Series 320d M-Sport (2023)" data-img="car3.png">BMW 3 Series 320d M-Sport (2023) — 4 290 000 ₽</option>
+                  <option value="3780000" data-name="Geely Monjaro Exclusive 4WD (2024)" data-img="car4.png">Geely Monjaro Exclusive 4WD (2024) — 3 780 000 ₽</option>
+                  <option value="4850000" data-name="Mercedes-Benz E 220 d AMG (2022)" data-img="car6.png">Mercedes-Benz E 220 d AMG (2022) — 4 850 000 ₽</option>
+                </select>
+              </div>
+  
+              <div class="field">
+                <div class="field-top">
+                  <label for="down-range">Первоначальный взнос / оценка Трейд-ин</label>
+                  <span class="field-val" id="down-val">750 000 ₽</span>
+                </div>
+                <input type="range" id="down-range" min="100000" max="3500000" step="1000" value="750000" />
+                <div class="pills" id="down-pills">
+                  <button type="button" class="pill" data-pct="0.1">10%</button>
+                  <button type="button" class="pill" data-pct="0.2">20%</button>
+                  <button type="button" class="pill active" data-pct="0.3">30%</button>
+                  <button type="button" class="pill" data-pct="0.5">50%</button>
+                </div>
+              </div>
+  
+              <div class="field" style="margin-bottom: 0;">
+                <div class="field-top">
+                  <label for="months-range">Срок кредитования</label>
+                  <span class="field-val" id="months-val">36 мес.</span>
+                </div>
+                <input type="range" id="months-range" min="12" max="60" step="0.05" value="36" />
+                <div class="pills" id="month-pills">
+                  <button type="button" class="pill" data-m="12">1 год</button>
+                  <button type="button" class="pill" data-m="24">2 года</button>
+                  <button type="button" class="pill active" data-m="36">3 года</button>
+                  <button type="button" class="pill" data-m="48">4 года</button>
+                  <button type="button" class="pill" data-m="60">5 лет</button>
+                </div>
+              </div>
+            </div>
+  
+            <div class="calc-result">
+              <div>
+                <div class="car-preview">
+                  <img id="prev-img" src="car1.png" alt="Выбранный автомобиль" />
+                  <div>
+                    <strong id="prev-title">Geely Coolray Flagship (2024)</strong>
+                    <span id="prev-price">Стоимость: 2 490 000 ₽</span>
+                  </div>
+                </div>
+                <span style="color: var(--muted); font-size: 13px;">Ориентировочный платёж в месяц:</span>
+                <div class="monthly" id="monthly-pay">55 240 ₽</div>
+                <div class="breakdown">
+                  <div><span>Сумма финансирования</span><strong id="loan-body">1 740 000 ₽</strong></div>
+                  <div><span>Партнёрская ставка</span><strong>от 8.9% годовых</strong></div>
+                </div>
+              </div>
+              <div>
+                <p style="color: var(--muted); font-size: 12px; margin-bottom: 14px;">Расчёт носит справочный характер. Нажмите кнопку ниже, чтобы передать выбранные параметры менеджеру.</p>
+                <a href="contacts.html" id="fix-calc-btn" class="btn btn-dark" style="width: 100%;">Зафиксировать расчёт и подать заявку</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="info-section">
+        <div class="container">
+          <h2 class="section-title">Обмен по программе Трейд-ин</h2>
+          <p class="section-sub">Сдайте свой автомобиль в счёт первого взноса и уезжайте на новом в тот же день.</p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">ШАГ 01</span>
+              <h3>Бесплатная оценка за 30 минут</h3>
+              <p>Проведём диагностику вашего автомобиля в автосалоне на Ленинградском шоссе и назовём честную рыночную цену.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">ШАГ 02</span>
+              <h3>Выгода до 150 000 ₽ при обмене</h3>
+              <p>При сдаче автомобиля в Трейд-ин предоставляем дополнительную скидку на выбранную модель из каталога.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">ШАГ 03</span>
+              <h3>Оформление по 2 документам</h3>
+              <p>Берём на себя снятие с учёта, переоформление договоров и закрытие действующего автокредита при необходимости.</p>
+            </div>
+          </div>
+  
+          <div class="banks-bar">
+            <div class="bank-item"><strong>СберАвто / Сбербанк</strong><span>Решение от 5 минут</span></div>
+            <div class="bank-item"><strong>Т-Банк Автокредит</strong><span>Без обязательного КАСКО</span></div>
+            <div class="bank-item"><strong>ВТБ Авто</strong><span>Ставка от 8.9% годовых</span></div>
+            <div class="bank-item"><strong>Альфа-Банк</strong><span>По паспорту и правам</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  
+    <footer>
+      <div class="container">
+        <p style="margin-bottom: 6px; color: var(--text); font-weight: 600;">© 2026 Прайм Авто Москва (Prime Auto Moscow). Все права защищены.</p>
+        <p>ООО «Прайм Авто МСК», ИНН 7743000000, ОГРН 1247700000000. Информация на сайте не является публичной офертой (ст. 437 ГК РФ). <a href="policy.html" style="text-decoration: underline;">Политика конфиденциальности</a>.</p>
+      </div>
+    </footer>
+  
+    <script>
+      const calcCar = document.getElementById("calc-car");
+      const downRange = document.getElementById("down-range");
+      const monthsRange = document.getElementById("months-range");
+      const prevImg = document.getElementById("prev-img");
+  
+      function fillTrack(el) {
+        const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+        el.style.background = "linear-gradient(90deg, #1d4ed8 " + pct + "%, #cbd5e1 " + pct + "%)";
+      }
+  
+      let rafPending = false;
+      function scheduleUpdate(changeImg) {
+        if (rafPending && !changeImg) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          const opt = calcCar.options[calcCar.selectedIndex];
+          const price = Number(opt.value);
+          document.getElementById("prev-title").textContent = opt.dataset.name;
+          document.getElementById("prev-price").textContent = "Стоимость: " + price.toLocaleString("ru-RU") + " ₽";
+          if (changeImg) prevImg.src = opt.dataset.img;
+  
+          downRange.max = Math.max(200000, price - 200000);
+          const down = Math.min(Number(downRange.value), Number(downRange.max));
+          downRange.value = down;
+          const months = Math.round(Number(monthsRange.value));
+  
+          document.getElementById("down-val").textContent = down.toLocaleString("ru-RU") + " ₽";
+          document.getElementById("months-val").textContent = months + " мес.";
+  
+          const body = price - down;
+          document.getElementById("loan-body").textContent = body.toLocaleString("ru-RU") + " ₽";
+          const rate = 0.089 / 12;
+          const pay = Math.round((body * rate) / (1 - Math.pow(1 + rate, -months)));
+          document.getElementById("monthly-pay").textContent = pay.toLocaleString("ru-RU") + " ₽";
+  
+          fillTrack(downRange);
+          fillTrack(monthsRange);
+  
+          const summary = opt.dataset.name + " | Взнос: " + down.toLocaleString("ru-RU") + " ₽ | Срок: " + months + " мес. | Платёж: " + pay.toLocaleString("ru-RU") + " ₽/мес.";
+          document.getElementById("fix-calc-btn").href = "contacts.html?calc=" + encodeURIComponent(summary);
+        });
+      }
+  
+      document.querySelectorAll("#down-pills .pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#down-pills .pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const price = Number(calcCar.value);
+          downRange.value = Math.round((price * Number(btn.dataset.pct)) / 10000) * 10000;
+          scheduleUpdate(false);
+        });
+      });
+  
+      document.querySelectorAll("#month-pills .pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#month-pills .pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          monthsRange.value = Number(btn.dataset.m);
+          scheduleUpdate(false);
+        });
+      });
+  
+      calcCar.addEventListener("change", () => scheduleUpdate(true));
+      downRange.addEventListener("input", () => scheduleUpdate(false));
+      monthsRange.addEventListener("input", () => scheduleUpdate(false));
+      scheduleUpdate(false);
+    </script>
+    <script src="smooth.js"></script>
+  </body>
+  </html>
+    

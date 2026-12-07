@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Прайм Авто Москва — Главная</title>
+  <style>
+    :root { --bg: #ffffff; --surface: #f4f5f7; --border: #e2e5ea; --text: #111315; --muted: #5c6370; --accent: #1d4ed8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    header { position: sticky; top: 0; z-index: 50; background: #ffffff; border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .logo { font-size: 19px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active { border-bottom: 2px solid var(--text); padding-bottom: 4px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; transition: 0.18s; }
+    .btn-dark { background: #111315; color: #fff; }
+    .btn-dark:hover { background: #2b3038; }
+    .btn-light { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-light:hover { border-color: #111315; }
+
+    .hero { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; display: block; }
+    .hero h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; font-weight: 800; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 520px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-photo { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); height: 340px; background: #111315; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .metric strong { display: block; font-size: 24px; font-weight: 800; }
+    .metric span { font-size: 13px; color: var(--muted); }
+
+    .sections-preview { padding: 64px 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-size: 20px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+    footer { padding: 36px 0; color: var(--muted); font-size: 12px; background: var(--surface); border-top: 1px solid var(--border); }
+    @media (max-width: 840px) { .hero-grid, .cards { grid-template-columns: 1fr; } .metrics { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">ПРАЙМ <span>АВТО</span> МОСКВА</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Главная</a>
+        <a href="catalog.html">Каталог авто</a>
+        <a href="calculator.html">Кредит и Трейд-ин</a>
+        <a href="contacts.html">Запись и контакты</a>
+      </nav>
+      <a class="btn btn-dark" href="contacts.html">Записаться на осмотр</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Официальный дилер и автоподбор • Москва, САО</span>
+            <h1>Проверенные автомобили с гарантией юридической чистоты</h1>
+            <p>Продажа, трейд-ин и подбор автомобилей с пробегом в Москве. Каждый автомобиль проходит диагностику по 140 пунктам и криминалистическую проверку перед выдачей.</p>
+            <div class="hero-actions">
+              <a href="catalog.html" class="btn btn-dark">Открыть каталог авто</a>
+              <a href="calculator.html" class="btn btn-light">Рассчитать платёж</a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="hero.png" alt="Шоурум Прайм Авто Москва" />
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>140 пунктов</strong><span>Техническая диагностика каждого авто</span></div>
+          <div class="metric"><strong>За 1 день</strong><span>Оформление документов и постановка на учёт</span></div>
+          <div class="metric"><strong>100% гарантия</strong><span>Юридическая чистота закреплена в договоре</span></div>
+          <div class="metric"><strong>Трейд-ин</strong><span>Оценка вашего автомобиля за 30 минут</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections-preview">
+      <div class="container">
+        <div class="cards">
+          <div class="card">
+            <div>
+              <h3>Каталог автомобилей в наличии</h3>
+              <p>Подбор по типу кузова, прозрачная история обслуживания и бронирование выбранного авто в один клик.</p>
+            </div>
+            <a href="catalog.html" class="btn btn-dark">Перейти в каталог</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Калькулятор кредита и Трейд-ин</h3>
+              <p>Рассчитайте комфортный ежемесячный платёж с учётом первоначального взноса или обмена вашего автомобиля.</p>
+            </div>
+            <a href="calculator.html" class="btn btn-light">Открыть калькулятор</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Запись на тест-драйв и контакты</h3>
+              <p>Закажите отчёт Автотеки, видеообзор и запишитесь на осмотр в шоурум на Ленинградском шоссе.</p>
+            </div>
+            <a href="contacts.html" class="btn btn-light">Перейти к записи</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 6px; color: var(--text); font-weight: 600;">© 2026 Прайм Авто Москва (Prime Auto Moscow). Все права защищены.</p>
+      <p>ООО «Прайм Авто МСК», ИНН 7743000000, ОГРН 1247700000000. Информация на сайте не является публичной офертой (ст. 437 ГК РФ). <a href="policy.html" style="text-decoration: underline;">Политика конфиденциальности</a>.</p>
+    </div>
+  </footer>
+  <script src="smooth.js"></script>
+</body>
+</html>
+

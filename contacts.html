@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Запись на осмотр и контакты — Прайм Авто Москва</title>
+  <style>
+    :root { --bg: #ffffff; --surface: #f4f5f7; --border: #e2e5ea; --text: #111315; --muted: #5c6370; --accent: #1d4ed8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    header { position: sticky; top: 0; z-index: 50; background: #ffffff; border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .logo { font-size: 19px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active { border-bottom: 2px solid var(--text); padding-bottom: 4px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; transition: 0.18s; }
+    .btn-dark { background: #111315; color: #fff; }
+    .btn-dark:hover { background: #2b3038; }
+    .btn-light { background: #ffffff; color: var(--text); border: 1px solid var(--border); }
+
+    .page-head { padding: 48px 0 32px; border-bottom: 1px solid var(--border); }
+    .page-head h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; }
+    .page-head p { color: var(--muted); font-size: 15px; }
+
+    .contact-section { padding: 48px 0 64px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    .calc-badge { display: none; background: #ffffff; border: 1px solid #111315; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; padding: 12px 14px; border-radius: 8px; background: #ffffff; border: 1px solid var(--border); font-size: 14px; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--muted); margin: 14px 0 20px; }
+    .checkbox-row a { color: var(--accent); text-decoration: underline; }
+    .info-row { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .info-row:last-of-type { border-bottom: none; }
+    .info-row span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+
+    footer { padding: 36px 0; color: var(--muted); font-size: 12px; background: var(--surface); border-top: 1px solid var(--border); }
+    @media (max-width: 840px) { .contact-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+    <header>
+      <div class="container nav">
+        <a href="index.html" class="logo">ПРАЙМ <span>АВТО</span> МОСКВА</a>
+        <nav class="nav-links">
+          <a href="index.html">Главная</a>
+          <a href="catalog.html">Каталог авто</a>
+          <a href="calculator.html">Кредит и Трейд-ин</a>
+          <a href="contacts.html" class="active">Запись и контакты</a>
+        </nav>
+        <a class="btn btn-dark" href="tg://resolve?domain=qZangetsu">Написать в Telegram</a>
+      </div>
+    </header>
+  
+    <main>
+      <div class="page-head">
+        <div class="container">
+          <h1>Запись на тест-драйв и контакты</h1>
+          <p>Оставьте заявку на осмотр автомобиля или закажите бесплатный отчёт по VIN-номеру.</p>
+        </div>
+      </div>
+  
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="card">
+              <h2 style="font-size: 22px; margin-bottom: 16px;">Форма записи</h2>
+              <div id="calc-badge" class="calc-badge"></div>
+              <form id="lead-form">
+                <div class="field">
+                  <label for="client-name">Ваше имя</label>
+                  <input type="text" id="client-name" maxlength="60" placeholder="Алексей" required />
+                </div>
+                <div class="field">
+                  <label for="client-phone">Телефон или @username в Telegram</label>
+                  <input type="tel" id="client-phone" maxlength="40" placeholder="+7 (999) 123-45-67" required />
+                </div>
+                <div class="field">
+                  <label for="goal">Цель обращения</label>
+                  <select id="goal">
+                    <option>Запись на осмотр и тест-драйв</option>
+                    <option>Оформление кредита / рассрочки по расчёту</option>
+                    <option>Запрос отчёта Автотеки и видеообзора</option>
+                    <option>Оценка моего автомобиля в Трейд-ин</option>
+                  </select>
+                </div>
+                <label class="checkbox-row">
+                  <input type="checkbox" required />
+                  <span>Я согласен на обработку персональных данных в соответствии с ФЗ-152 и условиями <a href="policy.html" target="_blank">Политики конфиденциальности</a>.</span>
+                </label>
+                <button type="submit" class="btn btn-dark" style="width: 100%;">Отправить заявку в Telegram</button>
+              </form>
+            </div>
+  
+            <div class="card">
+              <h2 style="font-size: 22px; margin-bottom: 12px;">Автосалон в Москве</h2>
+              <div class="info-row"><span>Адрес площадки</span><strong>Москва, САО, Ленинградское шоссе, вл. 47</strong></div>
+              <div class="info-row"><span>Режим работы</span><strong>Ежедневно с 09:00 до 21:00 без выходных</strong></div>
+              <div class="info-row"><span>Отдел продаж и подбора</span><strong>Telegram: @qZangetsu</strong></div>
+              <div class="info-row"><span>Юридическое лицо</span><strong>ООО «Прайм Авто МСК» • ИНН 7743000000</strong></div>
+              <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn btn-light" style="flex: 1;">Открыть Яндекс.Карты</a>
+                <a href="tg://resolve?domain=qZangetsu" class="btn btn-dark" style="flex: 1;">Чат с менеджером</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  
+    <footer>
+      <div class="container">
+        <p style="margin-bottom: 6px; color: var(--text); font-weight: 600;">© 2026 Прайм Авто Москва (Prime Auto Moscow). Все права защищены.</p>
+        <p>ООО «Прайм Авто МСК», ИНН 7743000000, ОГРН 1247700000000. Информация на сайте не является публичной офертой (ст. 437 ГК РФ). <a href="policy.html" style="text-decoration: underline;">Политика конфиденциальности</a>.</p>
+      </div>
+    </footer>
+  
+    <script>
+      function sanitize(str) {
+        return String(str).replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+      const params = new URLSearchParams(window.location.search);
+      const savedCalc = params.get("calc");
+      if (savedCalc) {
+        const badge = document.getElementById("calc-badge");
+        badge.style.display = "block";
+        badge.innerHTML = "<strong>Зафиксированный расчёт:</strong><br>" + sanitize(savedCalc);
+        document.getElementById("goal").selectedIndex = 1;
+      }
+      document.getElementById("lead-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = sanitize(document.getElementById("client-name").value.trim());
+        const phone = sanitize(document.getElementById("client-phone").value.trim());
+        const goal = sanitize(document.getElementById("goal").value);
+        const calcLine = savedCalc ? ("\n• Расчёт: " + savedCalc) : "";
+        const text = encodeURIComponent("Здравствуйте! Запись с сайта Прайм Авто Москва:\n• Имя: " + name + "\n• Контакт: " + phone + "\n• Цель: " + goal + calcLine);
+        window.location.href = "tg://resolve?domain=" + "qZangetsu&text=" + text;
+      });
+    </script>
+    <script src="smooth.js"></script>
+  </body>
+  </html>
+  
